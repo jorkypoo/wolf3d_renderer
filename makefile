@@ -3,13 +3,11 @@ GAME_NAME = main
 
 # flags given to compiler
 CFLAGS = -lSDL3 -lSDL3_image -lSDL3_ttf -lSDL3_mixer -lm -g -Wall -O2
-# -std=c99 & -pedantic
+# -std=c99 & -Wpedantic
 
 # gives each xyz.c file in SRC a corresponding xyz.o file
 SRC_DIR := $(wildcard src/*.cpp)
 OBJ_DIR := $(patsubst src/%.cpp,obj/%.o,$(SRC_DIR))
-
-
 
 # ===== c-commands *gulps* =====
 

@@ -60,7 +60,7 @@ struct i_entity_params {
 // entities ai scripts & timers updated in update() via this list
 // and their sprite rendered in render() too
 extern std::list<Entity*> ENTITIES;
-extern std::unordered_map<std::string, i_entity_params> ENTITY_PARAMETERS;
+extern std::unordered_map<std::string, i_entity_params*> ENTITY_PARAMETERS;
 
 int Init_Entities(void);
 void Free_Entities(void);

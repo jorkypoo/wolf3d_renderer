@@ -1,10 +1,11 @@
 #include "entity.h"
+#include "param.h"
 
 // logging tool or,
 #include <iostream>
 
 std::list<Entity*> ENTITIES;
-std::unordered_map<std::string, i_entity_params> ENTITY_PARAMETERS;
+std::unordered_map<std::string, i_entity_params*> ENTITY_PARAMETERS;
 
 // idk if i'll ever use this lmao
 static unsigned _id_num = 1;
@@ -52,14 +53,14 @@ Entity::Entity(std::string path, std::string id, Sprite* sp, v2 p, v2 d, double 
     return;
   }
 
-  i_entity_params e = ENTITY_PARAMETERS[id];
-  defense = Defense(e.slash_def, e.pierce_def, e.blunt_def,
-                    e.lightning_def, e.fire_def, e.frost_def,
-                    e.poison_def, e.magic_def, e.nuclear_def,
-                    e.divine_def, e.profane_def);
-  damage = Damage(e.pdmg, e.pdmg_amt, e.edmg, e.edmg_amt);
-  param = Parameters(e.vitality, e.willpower, e.strength, e.dexterity,
-                     e.intelligence, e.faith, e.charisma, e.luck);
+  i_entity_params* e = ENTITY_PARAMETERS[id];
+  defense = Defense(e->slash_def,     e->pierce_def, e->blunt_def,
+                    e->lightning_def, e->fire_def,   e->frost_def,
+                    e->poison_def,    e->magic_def,  e->nuclear_def,
+                    e->divine_def,    e->profane_def);
+  damage = Damage(e->pdmg, e->pdmg_amt, e->edmg, e->edmg_amt);
+  param = Parameters(e->vitality, e->willpower, e->strength, e->dexterity,
+                     e->intelligence, e->faith, e->charisma, e->luck);
 }
 
 Entity::~Entity() {
@@ -78,9 +79,6 @@ int Entity::set_for_removal(void) {
 }
 
 int Init_Entities(void) {
-  // Add_Entity("yuki-onna", "SPRITES lookup name - not file name", pos);
-  add_entity("json_path", "json_id", "yuki onna attack", {3,3});
-  add_entity("json_path", "json_id", "woodcrate1", {5,5});
 
   // here i'll initialise a big structure to contain entity data during runtime
   // so initialising entities doesn't perform file lookups
@@ -92,12 +90,11 @@ int Init_Entities(void) {
   for (auto i = entity_params.begin(); i != entity_params.end(); i++) {
     json& cur = i.value();
 
+    if (cur["name"].empty()) continue;
+
     // lets start with defense - the easiest!
     // if value is unset, keep to the default of 100
     // this is so boring dude
-    if (cur["defense"].empty() || cur["attack"].empty() || cur["params"].empty())
-      continue;
-
     json& def = cur["defense"];
 
     uint sl = def["slash"].empty()     ? 100 : (uint) def["slash"];
@@ -115,12 +112,44 @@ int Init_Entities(void) {
     // now on to attack parameters
     // you can only initialise a damage class with either or both phys and elm dmg
     // not zero, not more than 2
+    json& atk = cur["attack"];
+
+    PhysicalDamages pdmg = atk["physical damage"].empty() ?
+                           nophys : (PhysicalDamages) atk["physical damage"];
+    uint pamt = atk["physical amount"].empty() ? 0 : (uint) atk["physical amount"];
+
+    ElementalDamages edmg = atk["elemental damage"].empty()
+                            ? noelm : (ElementalDamages) atk["elemental damage"];
+    uint eamt = atk["elemental amount"].empty() ? 0: (uint) atk["elemental amount"];
 
     // and params...
+    json& prm = cur["params"];
 
-    // now add them into entity_parameters - they can be on the stakc ig
+    uint vit = prm["vitality"].empty()     ? 1 : (uint) prm["vitality"];
+    uint wlp = prm["willpower"].empty()    ? 1 : (uint) prm["willpower"];
+    uint str = prm["strength"].empty()     ? 1 : (uint) prm["strength"];
+    uint dex = prm["dexterity"].empty()    ? 1 : (uint) prm["dexterity"];
+    uint ine = prm["intelligence"].empty() ? 1 : (uint) prm["intelligence"];
+    uint fai = prm["faith"].empty()        ? 1 : (uint) prm["faith"];
+    uint chr = prm["charisma"].empty()     ? 1 : (uint) prm["charisma"];
+    uint lck = prm["luck"].empty()         ? 1 : (uint) prm["luck"];
 
+    // now add them into entity_parameters - they can be on the heap ig
+    struct i_entity_params c = {
+      sl,pe,bl,lt,fi,fo,po,mg,nu,dv,pf,
+      pdmg,pamt,edmg,eamt,
+      vit,wlp,str,dex,ine,fai,chr,lck
+    };
+
+    i_entity_params* b = new i_entity_params(c);
+
+    std::string name = cur["name"];
+    ENTITY_PARAMETERS[name] = b;
   }
+
+  // Add_Entity("yuki-onna", "SPRITES lookup name - not file name", pos);
+  add_entity("json_path", "yuki onna", "yuki onna attack", {3,3});
+  add_entity("json_path", nullptr, "woodcrate1", {5,5});
 
    return 1;
 }
@@ -131,6 +160,10 @@ void Free_Entities(void) {
     delete *i;
     i = ENTITIES.erase(i);
   }
+
+  // the definitions live on the heap i guess
+  for (const auto& pair : ENTITY_PARAMETERS)
+    delete pair.second;
 }
 
 void Deferred_Remove_Entities(void) {
@@ -154,7 +187,7 @@ int add_entity(std::string json_path, std::string json_id, std::string tex_looku
   // later, this function should only allow a path to a json file
 
   if (SPRITES.find(tex_lookup_name) == SPRITES.end()) {
-    cout << "could not initialise entity: " << tex_lookup_name << "\n";
+    cout << "could not initialise entity with texture: " << tex_lookup_name << "\n";
     return 0;
   }
 

@@ -75,6 +75,7 @@ int Init_Textures(void) {
   for (auto i = base_textures.begin(); i != base_textures.end(); i++) {
     json& cur = i.value();
 
+
     // default settings if the params were left out in the json file
     int air = 0;
     int decor = 0;
@@ -115,6 +116,8 @@ int Init_Textures(void) {
       std::cerr<<"texture path not provided in data/map_textures.json\n";
       return 0;
     }
+
+    // printf("map texture = %s\n", tex_lookup.c_str());
 
     Tile t = {air, decor, depth, floor, ceil, htrans, vtrans, tex_lookup, nullptr};
 
