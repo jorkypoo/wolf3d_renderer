@@ -2,8 +2,7 @@ a few things RE FLOOR_RENDERING in render.cpp must be filled out; specifically, 
 game must provide a ceiling/floor colour for each level, or a default if none was provided
 this mostly depends on how levels are structured
 
-during loading of json files, prioritise continuing during the loop, instead of returning & quitting the game
-log it somewhere & make the user deal with it
+in entity param loading, provide addition checks to make ure the data us if the correct tyyyyyyyyyyyyyype
 
 each tile should have an interaction radius... so you can click a door and go to the next room?
 or maybe you just walk into it? idk. figure this out
