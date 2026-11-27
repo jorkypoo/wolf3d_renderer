@@ -72,7 +72,7 @@ void Deferred_Remove_Entities(void);
 //
 // add entity requires parameters, defense & attack values, and more, hence the
 // json file path
-int add_entity(std::string json_path, std::string json_id, std::string tex_lookup_name, v2 p);
+int add_entity(std::string param_id, std::string tex_lookup_name, v2 p);
 int add_itemdrop(std::vector<Item*> is, v2 p);
 int add_itemdrop(int num_items, v2 p);
 int add_random_itemdrop(int num_items, v2 pos);
@@ -83,7 +83,7 @@ int add_random_itemdrop(int num_items, v2 pos);
 
 class Entity {
   public:
-    Entity(std::string json_path, std::string json_id, Sprite* s, v2 p, v2 d, double cr, double ir);
+    Entity(std::string param_id, Sprite* s, v2 p, v2 d, double cr, double ir);
     virtual ~Entity();
 
     Sprite* sprite;
@@ -134,13 +134,13 @@ class Entity {
 
 class Item_Drop : public Entity {
   public:
-    Item_Drop(std::string path, std::string id, Sprite* s, std::vector<Item*> itms, v2 p):
-    Entity(path, id, s, p, {0,0}, 0.0, 0.5) {
+    Item_Drop(Sprite* s, std::vector<Item*> itms, v2 p):
+    Entity("none", s, p, {0,0}, 0.0, 0.5) {
       for (Item* i : itms)
         if (i != nullptr) items.push_back(i);
     }
-    Item_Drop(std::string path, std::string id, Sprite* s, int num_items, v2 p):
-    Entity(path, id, s, p, {0,0}, 0.0, 0.5) {
+    Item_Drop(Sprite* s, int num_items, v2 p):
+    Entity("none", s, p, {0,0}, 0.0, 0.5) {
       for (int i = 0; i < num_items; i++) {
         Item* dest = spawn_random_item();
         if (dest != nullptr) items.push_back(dest);

@@ -3,6 +3,7 @@
 #include "def.h"
 #include "game.h"
 #include "gameloop.h"
+#include "item.h"
 #include "map.h"
 #include "entity.h"
 #include "entity_textures.h"
@@ -25,8 +26,14 @@ int main(int argv, char** argc) {
   Init_Entities();
   Init_Map();
   Init_Item_Descriptions();
-  // print_map();
 
+  // for (const auto& i : ITEM_DESCRIPTIONS)
+    // std::cout<<i.first<<std::endl;
+
+  add_entity("yuki onna", "yuki onna attack", {3,3});
+  add_entity("none", "woodcrate1", {5,5});
+  add_entity("none", "woodcrate1", {6,5});
+  add_entity("none", "woodcrate1", {4,5});
 
   while (Game.is_running()) {
     Input(&Game);

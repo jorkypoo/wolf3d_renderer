@@ -33,7 +33,7 @@ ElementalDamages get_edmg_from_string(std::string s) {
   return noelm;
 }
 
-Entity::Entity(std::string path, std::string id, Sprite* sp, v2 p, v2 d, double cr, double ir) {
+Entity::Entity(std::string param_id, Sprite* sp, v2 p, v2 d, double cr, double ir) {
   sprite = sp;
   id = ++_id_num;
   pos = p;
@@ -46,14 +46,23 @@ Entity::Entity(std::string path, std::string id, Sprite* sp, v2 p, v2 d, double 
   // one parameter is kinda useless now, but use the first string as lookup
   // in the entity parameters structure - avoids file i/o so we fail at init
   // instead of during runtime
-  if (ENTITY_PARAMETERS.count(path) == 0) {
+  if (param_id == "none" || param_id == "na") {
     param = Parameters(1,1,1,1,1,1,1,1);
     defense = Defense();
     damage = Damage();
     return;
   }
 
-  i_entity_params* e = ENTITY_PARAMETERS[id];
+  if (ENTITY_PARAMETERS.count(param_id) == 0) {
+    std::cerr<<"no entity params exist under id "<<param_id<<"\n";
+
+    param = Parameters(1,1,1,1,1,1,1,1);
+    defense = Defense();
+    damage = Damage();
+    return;
+  }
+
+  i_entity_params* e = ENTITY_PARAMETERS[param_id];
   defense = Defense(e->slash_def,     e->pierce_def, e->blunt_def,
                     e->lightning_def, e->fire_def,   e->frost_def,
                     e->poison_def,    e->magic_def,  e->nuclear_def,
@@ -158,10 +167,6 @@ int Init_Entities(void) {
     ENTITY_PARAMETERS[name] = b;
   }
 
-  // Add_Entity("yuki-onna", "SPRITES lookup name - not file name", pos);
-  add_entity("json_path", "yuki onna", "yuki onna attack", {3,3});
-  add_entity("json_path", "none", "woodcrate1", {5,5});
-
    return 1;
 }
 
@@ -192,7 +197,7 @@ void Deferred_Remove_Entities(void) {
   }
 }
 
-int add_entity(std::string json_path, std::string json_id, std::string tex_lookup_name, v2 p) {
+int add_entity(std::string param_id, std::string tex_lookup_name, v2 p) {
   // this will be the function called to initialise a basic entity
   // one without an ai script - so static objects for the most part
   // later, this function should only allow a path to a json file
@@ -207,7 +212,7 @@ int add_entity(std::string json_path, std::string json_id, std::string tex_looku
   Sprite* dest = new Sprite(t.tex, t.num_frames, t.update_every, t.oneshot);
 
   // look up the correct entity params and stuff to initialise w/ constructor
-  Entity* e = new Entity(json_path, json_id, dest, p, {1,0}, 0.2, 0.5);
+  Entity* e = new Entity(param_id, dest, p, {-1,0}, 0.2, 0.5);
   ENTITIES.push_back(e);
 
   return 1;

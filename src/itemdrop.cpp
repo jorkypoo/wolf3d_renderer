@@ -2,38 +2,35 @@
 #include "entity.h"
 
 int add_itemdrop(std::vector<Item*> is, v2 p) {
-  if (SPRITES.find("assets/itemdrop.png") == SPRITES.end()) {
-    cout << "could not initialise itemdrop: assets/itemdrop.png missing\n";
+  // if (SPRITES.find("assets/itemdrop.png") == SPRITES.end()) {
+  if (SPRITES.count("itemdrop") == 0) {
+    cout << "could not initialise itemdrop: itemdrop missing from SPRITES structure\n";
     return 0;
   }
 
   // create the sprite & its texture for the entity
-  i_sprite_texture t = SPRITES["assets/itemdrop.png"];
+  i_sprite_texture t = SPRITES["itemdrop"];
   Sprite* dest = new Sprite(t.tex, t.num_frames, t.update_every, t.oneshot);
 
   // look up the correct entity params and stuff to initialise w/ constructor
-  std::string entity_param_path = "example/path.json";
-  std::string entity_param_id   = "example_name";
-  Item_Drop* e = new Item_Drop(entity_param_path, entity_param_id, dest, is, p);
+  Item_Drop* e = new Item_Drop(dest, is, p);
   ENTITIES.push_back(e);
 
   return 1;
 }
 
 int add_random_itemdrop(int num_items, v2 pos) {
-  if (SPRITES.find("assets/itemdrop.png") == SPRITES.end()) {
-    cout << "could not initialise itemdrop: assets/itemdrop.png missing\n";
+  if (SPRITES.find("itemdrop") == SPRITES.end()) {
+    cout << "could not initialise itemdrop: itemdrop missing from SPRITES structure\n";
     return 0;
   }
 
   // create the sprite & its texture for the entity
-  i_sprite_texture t = SPRITES["assets/itemdrop.png"];
+  i_sprite_texture t = SPRITES["itemdrop"];
   Sprite* dest = new Sprite(t.tex, t.num_frames, t.update_every, t.oneshot);
 
   // look up the correct entity params and stuff to initialise w/ constructor
-  std::string entity_param_path = "example/path.json";
-  std::string entity_param_id   = "example_name";
-  Item_Drop* e = new Item_Drop(entity_param_path, entity_param_id, dest, num_items, pos);
+  Item_Drop* e = new Item_Drop(dest, num_items, pos);
   ENTITIES.push_back(e);
 
   return 1;
