@@ -7,7 +7,7 @@
          "physical damage": "slash",
          "physical amount": 10,
          "elemental damage": "none",
-         "elemental damage": 10
+         "elemental amount": 10
       },
       "defense":
       {
@@ -43,7 +43,7 @@
          "physical damage": "slash",
          "physical amount": 10,
          "elemental damage": "frost",
-         "elemental damage": 15
+         "elemental amount": 15
       },
       "defense":
       {

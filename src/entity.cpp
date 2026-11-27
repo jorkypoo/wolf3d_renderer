@@ -114,13 +114,24 @@ int Init_Entities(void) {
     // not zero, not more than 2
     json& atk = cur["attack"];
 
-    PhysicalDamages pdmg = atk["physical damage"].empty() ?
-                           nophys : (PhysicalDamages) atk["physical damage"];
-    uint pamt = atk["physical amount"].empty() ? 0 : (uint) atk["physical amount"];
+    std::string sphys = "none";
+    if (!atk["physical damage"].empty())
+      sphys = atk["physical damage"];
 
-    ElementalDamages edmg = atk["elemental damage"].empty()
-                            ? noelm : (ElementalDamages) atk["elemental damage"];
-    uint eamt = atk["elemental amount"].empty() ? 0: (uint) atk["elemental amount"];
+    uint pamt = 0;
+    if (!atk["physical amount"].empty())
+      pamt = atk["physical amount"];
+
+    std::string selm = "none";
+    if (!atk["elemental damage"].empty())
+      selm= atk["elemental damage"];
+
+    uint eamt = 0;
+    if (!atk["elemental amount"].empty())
+      eamt = atk["elemental amount"];
+
+    PhysicalDamages pdmg = get_pdmg_from_string(sphys);
+    ElementalDamages edmg = get_edmg_from_string(selm);
 
     // and params...
     json& prm = cur["params"];
@@ -149,7 +160,7 @@ int Init_Entities(void) {
 
   // Add_Entity("yuki-onna", "SPRITES lookup name - not file name", pos);
   add_entity("json_path", "yuki onna", "yuki onna attack", {3,3});
-  add_entity("json_path", nullptr, "woodcrate1", {5,5});
+  add_entity("json_path", "none", "woodcrate1", {5,5});
 
    return 1;
 }
