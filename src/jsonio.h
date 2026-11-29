@@ -9,6 +9,10 @@ using namespace nlohmann;
 namespace io {
 
 json read_json_file(std::string path);
+int  empty(const json& j, std::string str);
+uint getuint(const json& j, std::string str);
+int  getint(const json& j, std::string str);
+std::string getstr(const json& j, std::string str);
 
 }
 

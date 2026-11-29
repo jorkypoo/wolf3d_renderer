@@ -24,3 +24,23 @@ json io::read_json_file(std::string path)
 
   return data;
 }
+
+int io::empty(const json& j, std::string str)
+{
+  return j["str"].empty();
+}
+
+uint io::getuint(const json& j, std::string str)
+{
+  return (j[str].is_number()) ? (uint) j[str] : 0;
+}
+
+int io::getint(const json& j, std::string str)
+{
+  return (j[str].is_number()) ? (int) j[str] : 0;
+}
+
+std::string io::getstr(const json& j, std::string str)
+{
+  return (j[str].is_string()) ? (std::string) j[str] : "";
+}

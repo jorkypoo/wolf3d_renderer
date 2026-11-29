@@ -193,6 +193,7 @@ class Sprite {
     Uint64 timer_last_update; // used internally for updating timers
 
     double sprite_dist;       // used internally for rendering
+    // uint order;
 };
 
 #endif
