@@ -115,27 +115,30 @@ class Weapon : public Item {
   public:
     Weapon();
     Weapon(std::string n, int w, int v,
-           std::string tex_lookup, Color* tex, size_t num_frames,
-           anim_type type, uint64 update_every,
+           std::string tex_lookup, Color* tex, size_t nf,
+           anim_type type, uint64 ue,
            PhysicalDamages phys=nophys, unsigned pa=0,
            ElementalDamages elm=noelm,  unsigned ea=0) :
     Item(n, w, v) {
       damage = Damage(phys, pa, elm, ea);
-      texture = nullptr;
-      attacking = 0;
-
-      // idle_tex_lookup_name = "assets/sword_idle.png";
-      // atk_tex_lookup_name = "assets/sword_atk.png";
+      texture = tex;
+      tex_lookup_name = tex_lookup;
 
       // either oneshot or continuous must be set, never both or none
-      oneshot = 0;
+      if (type == oneshot) {
+        oneshot = 1;
+        continuous = 0;
+      } else {
+        continuous = 1;
+        oneshot = 0;
+      }
+
       update = 0;
-      continuous = 0;
       active = 0;
       attacking = 0;
 
-      num_frames = 0;
-      update_every = 300;
+      num_frames = nf;
+      update_every = ue;
 
       // used internally
       frame_num = 0;
@@ -176,8 +179,13 @@ class Weapon : public Item {
   protected:
     enum class animation_type {oneshot, continuous};
 
-    // a few 'constructors' that are to be called inside, say, StraightSword's
-    // constructor, once it has read from the json file that was specified
+    animation_type get_animtype_from_str(std::string s)
+    {
+      if (!strcmp(s.c_str(), "oneshot"))
+        return animation_type::oneshot;
+      else
+        return animation_type::continuous;
+    }
 
     void update_weapon_animation_info(animation_type type, unsigned num_frames,
                                       uint64 update_every)

@@ -27,8 +27,8 @@
    "bastard sword":
    {
       "name": "bastard sword",
-      "weight": 3,
-      "value": 10,
+      "weight": 6,
+      "value": 12,
       "animation":
       {
          "texture lookup name": "longsword",
@@ -52,8 +52,8 @@
    "greatsword":
    {
       "name": "greatsword",
-      "weight": 3,
-      "value": 10,
+      "weight": 8,
+      "value": 30,
       "animation":
       {
          "texture lookup name": "longsword",

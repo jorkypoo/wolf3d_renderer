@@ -117,6 +117,10 @@ void Init_Item_Weapons(void)
     }
 
     Color* c = SPRITES[tex_lookup].tex;
+    if (c == nullptr) {
+      fprintf(stderr, "failed to initialise the texture for: %s\n", name.c_str());
+      continue;
+    }
 
     // improve the fucking straightsword constructor man
     // and the wepaon one toooooooo
