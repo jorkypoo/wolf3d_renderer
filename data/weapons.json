@@ -23,5 +23,55 @@
          "elemental damage": "none",
          "elemental amount": 0
       }
+   },
+   "bastard sword":
+   {
+      "name": "bastard sword",
+      "weight": 3,
+      "value": 10,
+      "animation":
+      {
+         "texture lookup name": "longsword",
+         "textures":
+         [
+            "assets/sword1.png",
+            "assets/sword2.png",
+            "assets/sword3.png"
+         ],
+         "type": "oneshot",
+         "update every": 200
+      },
+      "damage":
+      {
+         "physical damage": "slash",
+         "physical amount": 10,
+         "elemental damage": "none",
+         "elemental amount": 0
+      }
+   },
+   "greatsword":
+   {
+      "name": "greatsword",
+      "weight": 3,
+      "value": 10,
+      "animation":
+      {
+         "texture lookup name": "longsword",
+         "textures":
+         [
+            "assets/sword1.png",
+            "assets/sword2.png",
+            "assets/sword3.png"
+         ],
+         "type": "oneshot",
+         "update every": 200
+      },
+      "damage":
+      {
+         "physical damage": "slash",
+         "physical amount": 10,
+         "elemental damage": "none",
+         "elemental amount": 0
+      }
    }
 }
