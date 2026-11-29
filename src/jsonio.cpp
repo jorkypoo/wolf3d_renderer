@@ -44,3 +44,8 @@ std::string io::getstr(const json& j, std::string str)
 {
   return (j[str].is_string()) ? (std::string) j[str] : "";
 }
+
+size_t io::getsize(const json& j, std::string str)
+{
+  return (empty(j,str)) ? 0 : j[str].size();
+}

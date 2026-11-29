@@ -62,6 +62,11 @@ struct i_entity_params {
 extern std::list<Entity*> ENTITIES;
 extern std::unordered_map<std::string, i_entity_params*> ENTITY_PARAMETERS;
 
+// neato helper functions for initialising damage params elsewhere
+PhysicalDamages get_pdmg_from_string(std::string s);
+ElementalDamages get_edmg_from_string(std::string s);
+
+
 int Init_Entities(void);
 void Free_Entities(void);
 void Deferred_Remove_Entities(void);

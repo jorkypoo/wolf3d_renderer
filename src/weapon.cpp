@@ -1,5 +1,111 @@
 #include "item.h"
 #include "entity.h"
+#include <iostream>
+
+/////////////////
+///// inits /////
+/////////////////
+
+int handle_weapon_init_errors(json& cur, std::string name)
+{
+  if (io::empty(cur, "damage")) {
+    fprintf(stderr, "no damage parameters for weapon: %s\n",name.c_str());
+    return 0;
+  }
+
+  if (io::empty(cur,"animation")) {
+    fprintf(stderr, "no animation parameters for weapon: %s\n",name.c_str());
+    return 0;
+  }
+
+  // animation params
+  json& anim = cur["animation"];
+  if (anim["textures"].size() == 0) {
+    fprintf(stderr, "please assign at least one texture for: %s\n",name.c_str());
+    return 0;
+  }
+
+  if (io::empty(anim,"type")) {
+    fprintf(stderr, "no animation type for weapon: %s (either 'oneshot' or 'continuous')\n",name.c_str());
+    return 0;
+  }
+
+  if (io::empty(anim,"update every")) {
+    fprintf(stderr, "please set texture update every param for weapon: %s\n",name.c_str());
+    return 0;
+  }
+
+  if (io::empty(anim,"texture lookup name")) {
+    fprintf(stderr, "please set texture look up name for weapon: %s\n",name.c_str());
+    return 0;
+  }
+
+  return 1;
+}
+
+void Init_Item_Weapons(void)
+{
+  json weapons = io::read_json_file("data/weapons.json");
+  if (weapons == nullptr)
+    std::cerr<<"failed to open data/weapons.json\n";
+
+  for (auto i = weapons.begin(); i != weapons.end(); i++) {
+    json& cur = i.value();
+
+    if (io::empty(cur, "name"))
+      continue;
+    std::string name = io::getstr(cur,"name");
+
+    handle_weapon_init_errors(cur,name);
+
+    // item parameters
+    uint we = (io::empty(cur,"weight")) ? 1 : io::getuint(cur,"weight");
+    uint vl = (io::empty(cur,"value")) ? 1 : io::getuint(cur,"value");
+
+    // damage params
+    json& atk = cur["damage"];
+
+    std::string sphys = "none";
+    if (!io::empty(atk,"physical damage"))
+      sphys = atk["physical damage"];
+
+    uint pamt = 0;
+    if (!atk["physical amount"].empty())
+      pamt = atk["physical amount"];
+
+    std::string selm = "none";
+    if (!atk["elemental damage"].empty())
+      selm= atk["elemental damage"];
+
+    uint eamt = 0;
+    if (!atk["elemental amount"].empty())
+      eamt = atk["elemental amount"];
+
+    PhysicalDamages pdmg = get_pdmg_from_string(sphys);
+    ElementalDamages edmg = get_edmg_from_string(selm);
+
+    // animation params
+    json& anim = cur["animation"];
+
+    std::string tex_lookup = (io::empty(anim,"texture lookup name"))
+                              ? "" : io::getstr(anim,"texture lookup name");
+    size_t num_textures = io::getsize(cur,"textures");
+    SPRITES[tex_lookup].tex = new Color[sq(OBJSIZE) * num_textures];
+
+    for (size_t i = 0; i < num_textures; i++) {
+      unsigned offset = i*sq(EQSIZE);
+      std::string tpath = anim["textures"][i];
+      load_image_to_buff(tpath.c_str(), SPRITES[tex_lookup].tex + offset,
+                         OBJSIZE, OBJSIZE);
+    }
+
+    // improve the fucking straightsword constructor man
+    // and the wepaon one toooooooo
+    // ITEM_DESCRIPTIONS[te]
+
+  } // for each item in the json file
+}
+
 
 ///////////////////////////
 ///// straight swords /////

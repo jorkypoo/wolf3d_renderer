@@ -1,0 +1,26 @@
+{
+   "straight sword":
+   {
+      "name": "longsword",
+      "weight": 3,
+      "value": 10,
+      "animation":
+      {
+         "textures":
+         [
+            "assets/sword1.png",
+            "assets/sword2.png",
+            "assets/sword3.png"
+         ],
+         "type": "oneshot",
+         "update every": 200
+      },
+      "damage":
+      {
+         "physical damage": "slash",
+         "physical amount": 10,
+         "elemental damage": "none",
+         "elemental amount": 0
+      }
+   }
+}

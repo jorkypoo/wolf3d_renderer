@@ -43,7 +43,6 @@ int Init_Sprites(void) {
     for (size_t i = 0; i < num_textures; i++) {
       unsigned offset = i * sq(OBJSIZE);
       std::string tpath = cur["textures"][i];
-
       load_image_to_buff(tpath.c_str(), SPRITES[tex_lookup].tex + offset,
                          OBJSIZE, OBJSIZE);
     }

@@ -13,6 +13,7 @@ int  empty(const json& j, std::string str);
 uint getuint(const json& j, std::string str);
 int  getint(const json& j, std::string str);
 std::string getstr(const json& j, std::string str);
+size_t getsize(const json& j, std::string str);
 
 }
 

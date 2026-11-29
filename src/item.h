@@ -46,8 +46,15 @@ const int num_hands = 2;
 // it will allocate the memory as required
 extern std::unordered_map<std::string, Item*> ITEM_DESCRIPTIONS;
 
-// init function to read all item json files &
+// init function to read all item json files
+// i think potions, scrolls & food can all go into one json file
+// as theyre jsut 'do thing on activation' items...
 void Init_Item_Descriptions(void);
+void Init_Item_Weapons(void);
+void Init_Item_Apparel(void);
+void Init_Item_Potion(void);
+void Init_Item_Scroll(void);
+void Init_Item_Food(void);
 void Free_Item_Descriptions(void);
 
 // functions for spawning items from the item descriptions structure
@@ -121,7 +128,7 @@ class Weapon : public Item {
       active = 0;
       attacking = 0;
 
-      num_frames = 3;
+      num_frames = 0;
       update_every = 300;
 
       // used internally
