@@ -6,6 +6,7 @@
       "value": 10,
       "animation":
       {
+         "texture lookup name": "longsword",
          "textures":
          [
             "assets/sword1.png",

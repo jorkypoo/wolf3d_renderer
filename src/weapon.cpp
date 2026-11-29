@@ -6,6 +6,13 @@
 ///// inits /////
 /////////////////
 
+anim_type get_animtype_from_str(std::string s)
+{
+  if (!strcmp(s.c_str(), "oneshot"))    return oneshot;
+  if (!strcmp(s.c_str(), "continuous")) return continuous;
+  return (anim_type) -1;
+}
+
 int handle_weapon_init_errors(json& cur, std::string name)
 {
   if (io::empty(cur, "damage")) {
@@ -92,6 +99,16 @@ void Init_Item_Weapons(void)
     size_t num_textures = io::getsize(cur,"textures");
     SPRITES[tex_lookup].tex = new Color[sq(OBJSIZE) * num_textures];
 
+    uint64 update_every = anim["update every"];
+
+    std::string stype = anim["type"];
+    anim_type type = get_animtype_from_str(stype);
+    if (type == (anim_type) -1) {
+      fprintf(stderr, "animation type of %s for weapon %s is invalid; setting to one-shot!\n",
+              stype.c_str(),name.c_str());
+      type = oneshot;
+    }
+
     for (size_t i = 0; i < num_textures; i++) {
       unsigned offset = i*sq(EQSIZE);
       std::string tpath = anim["textures"][i];
@@ -99,9 +116,12 @@ void Init_Item_Weapons(void)
                          OBJSIZE, OBJSIZE);
     }
 
+    Color* c = SPRITES[tex_lookup].tex;
+
     // improve the fucking straightsword constructor man
     // and the wepaon one toooooooo
-    // ITEM_DESCRIPTIONS[te]
+    ITEM_DESCRIPTIONS[name] = new Weapon(name,we,vl,tex_lookup,c,num_textures,
+                                         type,update_every,pdmg,pamt,edmg,eamt);
 
   } // for each item in the json file
 }

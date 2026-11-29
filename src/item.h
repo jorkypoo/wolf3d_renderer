@@ -37,6 +37,11 @@ typedef enum {
 } Hand;
 const int num_hands = 2;
 
+typedef enum {
+  oneshot,
+  continuous,
+} anim_type;
+
 // ======================================
 // ===== item description structure =====
 // ======================================
@@ -109,8 +114,9 @@ class Item {
 class Weapon : public Item {
   public:
     Weapon();
-    Weapon(std::string n, std::string json_path, std::string json_lookup,
-           int w, int v,
+    Weapon(std::string n, int w, int v,
+           std::string tex_lookup, Color* tex, size_t num_frames,
+           anim_type type, uint64 update_every,
            PhysicalDamages phys=nophys, unsigned pa=0,
            ElementalDamages elm=noelm,  unsigned ea=0) :
     Item(n, w, v) {
