@@ -31,7 +31,7 @@
       "value": 12,
       "animation":
       {
-         "texture lookup name": "longsword",
+         "texture lookup name": "bastard sword",
          "textures":
          [
             "assets/sword1.png",
@@ -56,7 +56,7 @@
       "value": 30,
       "animation":
       {
-         "texture lookup name": "longsword",
+         "texture lookup name": "greatsword",
          "textures":
          [
             "assets/sword1.png",

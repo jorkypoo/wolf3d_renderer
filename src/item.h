@@ -38,8 +38,9 @@ typedef enum {
 const int num_hands = 2;
 
 typedef enum {
-  oneshot,
-  continuous,
+  anim_oneshot,
+  anim_continuous,
+  anim_na
 } anim_type;
 
 // ======================================
@@ -177,22 +178,14 @@ class Weapon : public Item {
 
 
   protected:
-    enum class animation_type {oneshot, continuous};
 
-    animation_type get_animtype_from_str(std::string s)
-    {
-      if (!strcmp(s.c_str(), "oneshot"))
-        return animation_type::oneshot;
-      else
-        return animation_type::continuous;
-    }
-
-    void update_weapon_animation_info(animation_type type, unsigned num_frames,
+    void update_weapon_animation_info(anim_type type, unsigned num_frames,
                                       uint64 update_every)
     {
       switch (type) {
-      case animation_type::oneshot:    oneshot = 1; continuous = 0; break;
-      case animation_type::continuous: continuous = 1; oneshot = 0; break;
+      case anim_oneshot:    oneshot = 1; continuous = 0; break;
+      case anim_continuous: continuous = 1; oneshot = 0; break;
+      case anim_na:         oneshot = 1; continuous = 0; break;
       }
 
       this->update_every = update_every;

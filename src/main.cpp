@@ -27,10 +27,6 @@ int main(int argv, char** argc) {
   Init_Map();
   Init_Item_Descriptions();
 
-  for (const auto& i : ITEM_DESCRIPTIONS)
-    std::cout<<i.second->get_name()<<" with weight "<<i.second->get_weight()<<
-    " with value "<<i.second->get_value()<<std::endl;
-
   add_entity("yuki onna", "yuki onna attack", {3,3});
   add_entity("none", "woodcrate1", {5,5});
   add_entity("none", "woodcrate1", {6,5});

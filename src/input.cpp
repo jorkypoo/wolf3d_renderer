@@ -33,7 +33,7 @@ void Input(Game_Manager* Game) {
             // i = spawn_random_item();
             // if (i == nullptr) std::cout<<"item is null!\n";
             // add_itemdrop({i}, {2,3});
-            add_random_itemdrop(1, {2,3});
+            add_random_itemdrop(2, {2,3});
             break;
         } // e.key.key
     } // e.type

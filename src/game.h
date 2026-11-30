@@ -88,6 +88,7 @@ class Player {
     void update_attacks();
     void attack_input_state_changed(Hand h, bool state);
     void update_equipped_weapon_timers();
+    std::vector<Item*> inventory;
 
   private:
     v2 pos;
@@ -101,7 +102,6 @@ class Player {
 
     std::array<Weapon*, num_hands> hands;
     std::array<Apparel*, num_bodyparts> body;
-    std::vector<Item*> inventory;
 
 };
 

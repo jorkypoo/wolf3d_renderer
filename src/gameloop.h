@@ -3,7 +3,7 @@
  * - collect the players input & update the player instance
  * - iterate through all npcs & whatnot and update based on their script
  * - render the players current view and fill the rendering buffer
- * 
+ *
  */
 
 #ifndef _GAMELOOP_

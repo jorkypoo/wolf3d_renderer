@@ -1,6 +1,7 @@
 #include "item.h"
 #include "entity.h"
 #include <iostream>
+#include <new>
 
 /////////////////
 ///// inits /////
@@ -8,9 +9,9 @@
 
 anim_type get_animtype_from_str(std::string s)
 {
-  if (!strcmp(s.c_str(), "oneshot"))    return oneshot;
-  if (!strcmp(s.c_str(), "continuous")) return continuous;
-  return (anim_type) -1;
+  if (!strcmp(s.c_str(), "oneshot"))    return anim_oneshot;
+  if (!strcmp(s.c_str(), "continuous")) return anim_continuous;
+  return anim_na;
 }
 
 int handle_weapon_init_errors(json& cur, std::string name)
@@ -53,7 +54,7 @@ int handle_weapon_init_errors(json& cur, std::string name)
 void Init_Item_Weapons(void)
 {
   json weapons = io::read_json_file("data/weapons.json");
-  if (weapons == nullptr)
+  if (weapons.empty())
     std::cerr<<"failed to open data/weapons.json\n";
 
   for (auto i = weapons.begin(); i != weapons.end(); i++) {
@@ -63,7 +64,8 @@ void Init_Item_Weapons(void)
       continue;
     std::string name = io::getstr(cur,"name");
 
-    handle_weapon_init_errors(cur,name);
+    if (!handle_weapon_init_errors(cur,name))
+      continue;
 
     // item parameters
     uint we = (io::empty(cur,"weight")) ? 1 : io::getuint(cur,"weight");
@@ -96,17 +98,27 @@ void Init_Item_Weapons(void)
 
     std::string tex_lookup = (io::empty(anim,"texture lookup name"))
                               ? "" : io::getstr(anim,"texture lookup name");
+    if (SPRITES.count(tex_lookup) > 0) {
+      std::cerr<<"texture already exitst under the texture lookup name: "<<tex_lookup<<"\n";
+      continue;
+    }
+
     size_t num_textures = io::getsize(cur,"textures");
-    SPRITES[tex_lookup].tex = new Color[sq(OBJSIZE) * num_textures];
+    Color* c = new (std::nothrow) Color[sq(OBJSIZE) * num_textures];
+    if (c == nullptr) {
+      fprintf(stderr, "failed to initialise the texture for: %s\n", name.c_str());
+      continue;
+    }
+
+    SPRITES[tex_lookup].tex = c;
 
     uint64 update_every = anim["update every"];
-
     std::string stype = anim["type"];
     anim_type type = get_animtype_from_str(stype);
-    if (type == (anim_type) -1) {
+    if (type == anim_na) {
       fprintf(stderr, "animation type of %s for weapon %s is invalid; setting to one-shot!\n",
               stype.c_str(),name.c_str());
-      type = oneshot;
+      type = anim_oneshot;
     }
 
     for (size_t i = 0; i < num_textures; i++) {
@@ -114,12 +126,6 @@ void Init_Item_Weapons(void)
       std::string tpath = anim["textures"][i];
       load_image_to_buff(tpath.c_str(), SPRITES[tex_lookup].tex + offset,
                          OBJSIZE, OBJSIZE);
-    }
-
-    Color* c = SPRITES[tex_lookup].tex;
-    if (c == nullptr) {
-      fprintf(stderr, "failed to initialise the texture for: %s\n", name.c_str());
-      continue;
     }
 
     // improve the fucking straightsword constructor man
@@ -140,7 +146,7 @@ StraightSword::StraightSword(std::string path, std::string id) {
 
   // maybe weapons should use their own structure? idk
   i_sprite_texture info = SPRITES["assets/sword.png"];
-  animation_type type = info.oneshot ? animation_type::oneshot : animation_type::continuous;
+  anim_type type = info.oneshot ? anim_oneshot : anim_continuous;
   update_weapon_animation_info(type, info.num_frames, info.update_every);
   update_equipped_texture(info.tex);
 

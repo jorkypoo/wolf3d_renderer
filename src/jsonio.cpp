@@ -4,22 +4,17 @@
 json io::read_json_file(std::string path)
 {
   std::ifstream file(path);
+  json ret;
+
   if (!file.is_open()) {
     std::cerr<<"could not open "<<path<<"\n";
-    return nullptr;
+    return ret;
   }
 
-  if (!json::accept(file)) {
-    std::cerr<<"error in json file "<<path<<"\n";
-    return nullptr;
-  }
-
-  file.seekg(0, std::ios::beg);
-
-  json data = json::parse(file);
+  json data = json::parse(file,nullptr,false);
   if (data.is_discarded()) {
-    std::cerr<<"discarded json file "<<path<<"\n";
-    return nullptr;
+    std::cerr<<"the json file "<<path<<" is invalid"<<"\n";
+    return ret;
   }
 
   return data;
