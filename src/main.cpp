@@ -18,9 +18,7 @@ int main(int argv, char** argc) {
     std::cout << "erm oh well\n";
 
   Game.player->set_spawn_point(1.5, 1.5);
-  // Game.player->hand_attack_main(righthand);
 
-  // images are to be loaded into the global texture buffer here
   if (!Init_Global_Textures()) return 0;
   Init_Global_Sprites();
   Init_Entities();

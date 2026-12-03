@@ -28,12 +28,15 @@ void Input(Game_Manager* Game) {
             Game->set_running_state(0);
             break;
           case SDLK_F2:
-            // Item* i = spawn_item("sword");
-            // if (i == nullptr) std::cout<<"item is null!\n";
-            // i = spawn_random_item();
-            // if (i == nullptr) std::cout<<"item is null!\n";
-            // add_itemdrop({i}, {2,3});
-            add_random_itemdrop(2, {2,3});
+            add_random_itemdrop(3, {2,3});
+            break;
+          case SDLK_F3:
+            if (Game->player->inv_size() != 0) {
+              Weapon* eq = (Weapon*) Game->player->inv_get_from_index(0);
+              Game->player->hand_equip(lefthand, eq);
+              std::cout<<"player equipped in left hand "<<
+              Game->player->hand_get_equipped(lefthand)->get_name()<<"\n";
+            }
             break;
         } // e.key.key
     } // e.type

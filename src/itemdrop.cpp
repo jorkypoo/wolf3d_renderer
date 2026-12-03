@@ -3,13 +3,13 @@
 
 int add_itemdrop(std::vector<Item*> is, v2 p) {
   // if (SPRITES.find("assets/itemdrop.png") == SPRITES.end()) {
-  if (SPRITES.count("itemdrop") == 0) {
+  if (SPRITES.count("_itemdrop") == 0) {
     cout << "could not initialise itemdrop: itemdrop missing from SPRITES structure\n";
     return 0;
   }
 
   // create the sprite & its texture for the entity
-  i_sprite_texture t = SPRITES["itemdrop"];
+  i_sprite_texture t = SPRITES["_itemdrop"];
   Sprite* dest = new Sprite(t.tex, t.num_frames, t.update_every, t.oneshot);
 
   // look up the correct entity params and stuff to initialise w/ constructor
@@ -19,18 +19,40 @@ int add_itemdrop(std::vector<Item*> is, v2 p) {
   return 1;
 }
 
+Item* spawn_random_item_two(void)
+{
+  int r = rand() % ITEM_DESCRIPTIONS.size();
+
+  auto i = ITEM_DESCRIPTIONS.begin();
+  for (int c = 0; c < r && i != ITEM_DESCRIPTIONS.end(); c++, i++) {}
+
+  if (i == ITEM_DESCRIPTIONS.end())
+    return nullptr;
+
+  Item* dest = i->second->clone();
+  return dest;
+}
+
 int add_random_itemdrop(int num_items, v2 pos) {
-  if (SPRITES.find("itemdrop") == SPRITES.end()) {
+  if (SPRITES.find("_itemdrop") == SPRITES.end()) {
     cout << "could not initialise itemdrop: itemdrop missing from SPRITES structure\n";
     return 0;
   }
 
   // create the sprite & its texture for the entity
-  i_sprite_texture t = SPRITES["itemdrop"];
-  Sprite* dest = new Sprite(t.tex, t.num_frames, t.update_every, t.oneshot);
+  i_sprite_texture t = SPRITES["_itemdrop"];
+  Sprite* spr = new Sprite(t.tex, t.num_frames, t.update_every, t.oneshot);
+
+  std::vector<Item*> rand_items;
+
+  for (int i = 0; i < num_items; i++) {
+    Item* dest = spawn_random_item();
+    if (dest != nullptr)
+      rand_items.push_back(dest);
+  }
 
   // look up the correct entity params and stuff to initialise w/ constructor
-  Item_Drop* e = new Item_Drop(dest, num_items, pos);
+  Item_Drop* e = new Item_Drop(spr, rand_items, pos);
   ENTITIES.push_back(e);
 
   return 1;
@@ -59,7 +81,6 @@ void Item_Drop::update(const Game_Manager* game) {
 }
 
 void Item_Drop::on_interaction(const Game_Manager* game) {
-  for (Item* i : items) std::cout<<"item in item drop is "<<i->get_name()<<std::endl;
   game->player->inv_add(this->get_items());
   this->remove();
 }

@@ -1,7 +1,7 @@
 {
    "itemdrop":
    {
-      "texture lookup name": "itemdrop",
+      "texture lookup name": "_itemdrop",
       "num frames": 1,
       "update every": 0,
       "oneshot": 0,

@@ -52,7 +52,7 @@ Item* spawn_random_item() {
   int r = rand() % ITEM_DESCRIPTIONS.size();
 
   auto i = ITEM_DESCRIPTIONS.begin();
-  for (int c = 0; c < r; c++, i++) {;}
+  for (int c = 0; c < r && i != ITEM_DESCRIPTIONS.end(); c++, i++) {;}
 
   if (i == ITEM_DESCRIPTIONS.end() || i->second == nullptr) return nullptr;
 
