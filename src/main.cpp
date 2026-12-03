@@ -1,5 +1,3 @@
-#include <iostream>
-
 #include "def.h"
 #include "game.h"
 #include "gameloop.h"
@@ -15,15 +13,15 @@ Game_Manager Game(&player);
 
 int main(int argv, char** argc) {
   if(!Game.Init(WINDOWNAME, WINDOWX, WINDOWY, PIXELX, PIXELY))
-    std::cout << "erm oh well\n";
+    return 0;
 
   Game.player->set_spawn_point(1.5, 1.5);
 
-  if (!Init_Global_Textures()) return 0;
-  Init_Global_Sprites();
-  Init_Entities();
-  Init_Map();
-  Init_Item_Descriptions();
+  if (!Init_Global_Textures()) return EXIT_FAILURE;
+  if (!Init_Global_Sprites()) return EXIT_FAILURE;
+  if (!Init_Entities()) return EXIT_FAILURE;
+  if (!Init_Item_Descriptions()) return EXIT_FAILURE;
+  if (!Init_Map()) return EXIT_FAILURE;
 
   add_entity("yuki onna", "yuki onna attack", {3,3});
   add_entity("none", "woodcrate1", {5,5});

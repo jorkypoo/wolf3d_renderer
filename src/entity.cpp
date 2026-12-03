@@ -93,8 +93,10 @@ int Init_Entities(void) {
   // so initialising entities doesn't perform file lookups
   // again, look in the mods folder laterrrr
   json entity_params = io::read_json_file("data/entity_params.json");
-  if (entity_params == nullptr)
+  if (entity_params == nullptr) {
     std::cerr<<"failed to open data/entity_params.json\n";
+    return 0;
+  }
 
   for (auto i = entity_params.begin(); i != entity_params.end(); i++) {
     json& cur = i.value();

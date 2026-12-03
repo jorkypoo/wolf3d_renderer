@@ -55,12 +55,12 @@ extern std::unordered_map<std::string, Item*> ITEM_DESCRIPTIONS;
 // init function to read all item json files
 // i think potions, scrolls & food can all go into one json file
 // as theyre jsut 'do thing on activation' items...
-void Init_Item_Descriptions(void);
-void Init_Item_Weapons(void);
-void Init_Item_Apparel(void);
-void Init_Item_Potion(void);
-void Init_Item_Scroll(void);
-void Init_Item_Food(void);
+int Init_Item_Descriptions(void);
+int Init_Item_Weapons(void);
+int Init_Item_Apparel(void);
+int Init_Item_Potion(void);
+int Init_Item_Scroll(void);
+int Init_Item_Food(void);
 void Free_Item_Descriptions(void);
 
 // functions for spawning items from the item descriptions structure

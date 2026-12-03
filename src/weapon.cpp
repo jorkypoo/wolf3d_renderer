@@ -51,11 +51,13 @@ int handle_weapon_init_errors(json& cur, std::string name)
   return 1;
 }
 
-void Init_Item_Weapons(void)
+int Init_Item_Weapons(void)
 {
   json weapons = io::read_json_file("data/weapons.json");
-  if (weapons.empty())
+  if (weapons.empty()) {
     std::cerr<<"failed to open data/weapons.json\n";
+    return 0;
+  }
 
   for (auto i = weapons.begin(); i != weapons.end(); i++) {
     json& cur = i.value();
@@ -134,6 +136,8 @@ void Init_Item_Weapons(void)
                                          type,update_every,pdmg,pamt,edmg,eamt);
 
   } // for each item in the json file
+
+  return 1;
 }
 
 

@@ -67,7 +67,7 @@ int Init_Sprites(void) {
 }
 
 int Init_Global_Sprites(void) {
-  Init_Sprites();
+  if (!Init_Sprites()) return 0;
 
   return 1;
 }

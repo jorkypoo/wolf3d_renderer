@@ -3,11 +3,16 @@
 
 std::unordered_map<std::string, Item*> ITEM_DESCRIPTIONS;
 
-void Init_Item_Descriptions(void) {
+int Init_Item_Descriptions(void) {
   // i'll read from a json later (as always) but will hard code some stuff in now
   // ITEM_DESCRIPTIONS["gold helmet"] = new StraightSword("");
-  Init_Item_Weapons();
+  if (!Init_Item_Weapons()) return 0;
+  // Init_Item_Apparel();
+  // Init_Item_Scrolls();
+  // Init_Item_Potions();
+  // Init_Item_Food();
 
+  return 1;
 }
 
 void Free_Item_Descriptions(void) {
